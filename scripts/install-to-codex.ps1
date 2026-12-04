@@ -43,6 +43,7 @@ $skills = foreach ($manifest in $manifestFiles) {
     [pscustomobject]@{
         Manifest = $manifest
         Text = $text
+        FrontMatter = $frontMatter
         OriginalName = $originalName
         BaseName = $baseName
         PluginName = $pluginName
@@ -99,8 +100,12 @@ foreach ($skill in $skills) {
     }
 
     $targetManifest = Join-Path $targetDir 'SKILL.md'
-    $convertedText = [regex]::Replace($skill.Text, '(?m)^name:\s*.*$', "name: $($skill.CodexName)", 1)
-    [System.IO.File]::WriteAllText($targetManifest, $convertedText, (New-Object System.Text.UTF8Encoding($false)))
+    $headerLength = $skill.FrontMatter.Index + $skill.FrontMatter.Length
+    $header = $skill.Text.Substring(0, $headerLength)
+    $body = $skill.Text.Substring($headerLength)
+    $convertedHeader = [regex]::Replace($header, '(?m)^name:\s*.*$', "name: $($skill.CodexName)")
+    $convertedText = $convertedHeader + $body
+    [System.IO.File]::WriteAllText($targetManifest, $convertedText, [System.Text.UTF8Encoding]::new($false))
     $installed++
 }
 
