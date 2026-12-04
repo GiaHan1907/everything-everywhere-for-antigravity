@@ -206,7 +206,7 @@ Chạy trong PowerShell từ thư mục gốc của repository:
 .\scripts\install-to-both.ps1
 ```
 
-Lệnh này cài plugin Antigravity vào `%USERPROFILE%\.gemini\config\plugins` và chuyển các skill trong `plugins\` sang định dạng Codex tại `%USERPROFILE%\.agents\skills`.
+Lệnh này cài plugin Antigravity vào `%USERPROFILE%\.gemini\config\plugins`, chuyển các skill trong `plugins\` sang định dạng Codex tại `%USERPROFILE%\.agents\skills`, và ghép quy tắc trong `AGENTS.md` vào `%USERPROFILE%\.codex\AGENTS.md`. Các quy tắc khác đang có được giữ nguyên; phần do repo quản lý được cập nhật khi chạy lại.
 
 Có thể cài riêng từng nền tảng:
 
@@ -215,7 +215,7 @@ Có thể cài riêng từng nền tảng:
 .\scripts\install-to-codex.ps1
 ```
 
-Codex bỏ qua skill cùng tên đã có sẵn. Để ghi đè các skill Codex trùng tên, chạy:
+Codex bỏ qua skill cùng tên đã có sẵn. Bộ cài cũng nạp quy tắc Việt ngữ từ `AGENTS.md` ở phạm vi người dùng; bỏ qua phần này bằng `-SkipAgentRules` (hoặc `-SkipCodexAgentRules` khi cài cả hai). Để ghi đè các skill Codex trùng tên, chạy:
 
 ```powershell
 .\scripts\install-to-codex.ps1 -Force
