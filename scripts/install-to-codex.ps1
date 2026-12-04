@@ -1,6 +1,8 @@
 param(
     [string]$TargetSkillsDir = "$env:USERPROFILE\.agents\skills",
-    [switch]$Force
+    [string]$TargetAgentRulesPath = "$env:USERPROFILE\.codex\AGENTS.md",
+    [switch]$Force,
+    [switch]$SkipAgentRules
 )
 
 $ErrorActionPreference = 'Stop'
@@ -109,7 +111,51 @@ foreach ($skill in $skills) {
     $installed++
 }
 
+$rulesInstalled = $false
+if (!$SkipAgentRules) {
+    $agentRulesSource = Join-Path $RepoRoot 'AGENTS.md'
+    if (!(Test-Path -LiteralPath $agentRulesSource)) {
+        throw "AGENTS.md source not found: $agentRulesSource"
+    }
+
+    $startMarker = '<!-- BEGIN everything-everywhere-for-antigravity managed rules -->'
+    $endMarker = '<!-- END everything-everywhere-for-antigravity managed rules -->'
+    $ruleText = (Get-Content -LiteralPath $agentRulesSource -Raw -Encoding UTF8).Trim()
+    $managedBlock = $startMarker + [Environment]::NewLine + $ruleText + [Environment]::NewLine + $endMarker
+    $rulesDirectory = Split-Path -Parent $TargetAgentRulesPath
+    if ($rulesDirectory) {
+        New-Item -ItemType Directory -Path $rulesDirectory -Force | Out-Null
+    }
+
+    if (Test-Path -LiteralPath $TargetAgentRulesPath) {
+        $existingRules = Get-Content -LiteralPath $TargetAgentRulesPath -Raw -Encoding UTF8
+    } else {
+        $existingRules = ''
+    }
+
+    $hasStart = $existingRules.Contains($startMarker)
+    $hasEnd = $existingRules.Contains($endMarker)
+    if ($hasStart -xor $hasEnd) {
+        throw "Incomplete managed AGENTS.md markers in $TargetAgentRulesPath; file was left unchanged"
+    } elseif ($hasStart) {
+        $pattern = '(?s)' + [regex]::Escape($startMarker) + '.*?' + [regex]::Escape($endMarker)
+        $updatedRules = [regex]::Replace($existingRules, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $managedBlock }, [System.Text.RegularExpressions.RegexOptions]::None)
+    } elseif ([string]::IsNullOrWhiteSpace($existingRules)) {
+        $updatedRules = $managedBlock + [Environment]::NewLine
+    } else {
+        $updatedRules = $existingRules.TrimEnd() + [Environment]::NewLine + [Environment]::NewLine + $managedBlock + [Environment]::NewLine
+    }
+
+    [System.IO.File]::WriteAllText($TargetAgentRulesPath, $updatedRules, [System.Text.UTF8Encoding]::new($false))
+    $rulesInstalled = $true
+}
+
 Write-Host "Codex skills found: $($skills.Count)"
 Write-Host "Installed: $installed; skipped existing: $skipped"
 Write-Host "Destination: $TargetSkillsDir"
-Write-Host 'Start a new Codex session to discover the installed skills.'
+if ($rulesInstalled) {
+    Write-Host "Codex global rules merged into: $TargetAgentRulesPath"
+} else {
+    Write-Host 'Skipped installing AGENTS.md rules.'
+}
+Write-Host 'Start a new Codex session to load the skills and global rules.'
