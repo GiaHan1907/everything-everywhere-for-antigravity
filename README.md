@@ -195,3 +195,34 @@ Nhờ cơ chế nhận diện ý định tại `AGENTS.md`, bạn không cần n
 
 ---
 *Kho lưu trữ được cập nhật ngày 08/11/2026 với 449+ kỹ năng chuẩn hóa và 20 tác nhân đa vai trò.*
+
+## Cài đặt cho Codex và Antigravity
+
+Chạy trong PowerShell từ thư mục gốc của repository:
+
+```powershell
+.\scripts\install-to-both.ps1
+```
+
+Lệnh này cài plugin Antigravity vào `%USERPROFILE%\.gemini\config\plugins` và chuyển các skill trong `plugins\` sang định dạng Codex tại `%USERPROFILE%\.agents\skills`.
+
+Có thể cài riêng từng nền tảng:
+
+```powershell
+.\scripts\install-to-antigravity.ps1
+.\scripts\install-to-codex.ps1
+```
+
+Codex bỏ qua skill cùng tên đã có sẵn. Để ghi đè các skill Codex trùng tên, chạy:
+
+```powershell
+.\scripts\install-to-codex.ps1 -Force
+```
+
+Với bộ cài kết hợp, dùng `-ForceCodex` để ghi đè skill Codex trùng tên:
+
+```powershell
+.\scripts\install-to-both.ps1 -ForceCodex
+```
+
+Sau khi cài, mở phiên Codex mới để nạp skill. Các quy trình yêu cầu MCP hoặc công cụ riêng của Antigravity vẫn cần cấu hình kết nối tương ứng trong Codex.
