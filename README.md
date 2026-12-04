@@ -1,6 +1,6 @@
 # 🚀 AI Agent Skills Hub & Backup Repository
 
-Kho lưu trữ chuẩn hóa toàn bộ kỹ năng (**Skills**), cấu hình quy tắc (**AGENTS.md**), bản sắc hoạt động (**SOUL.md**), và hệ thống tác nhân đa vai trò (**Agents**) cho các AI Coding Agent hàng đầu: **Google Antigravity (Gemini CLI)** và **Claude Code**.
+Kho lưu trữ chuẩn hóa toàn bộ kỹ năng (**Skills**), cấu hình quy tắc (**AGENTS.md**), bản sắc hoạt động (**SOUL.md**), và hệ thống tác nhân đa vai trò (**Agents**) cho các AI Coding Agent hàng đầu: **Google Antigravity (Gemini CLI)**, **Claude Code**, và **Codex**.
 
 Được thiết kế theo cấu trúc module tương thích chuẩn mã nguồn mở (tương tự `anthropics/skills` và `fission-ai/openspec`), tích hợp **449+ skills chuyên biệt**, **20 tác nhân chuyên gia (Agents)**, và **13 plugins hoàn chỉnh**, tự động kích hoạt ngầm qua ngôn ngữ tự nhiên tiếng Việt.
 
@@ -38,8 +38,10 @@ ai-agent-skills-backup/
 │   └── ...                    # Mobile, Game, Analytics, Documentation, Performance
 │
 ├── scripts/                   # Bộ công cụ tự động hóa triển khai
-│   ├── install-to-claude.ps1      # Cài đặt / đồng bộ toàn bộ skills sang ~/.claude/
+│   ├── install-to-claude.ps1      # Cài đặt / đồng bộ skills sang ~/.claude/
 │   ├── install-to-antigravity.ps1 # Cài đặt / đồng bộ plugins sang ~/.gemini/config/plugins/
+│   ├── install-to-codex.ps1       # Chuyển plugin skills sang ~/.agents/skills/
+│   ├── install-to-both.ps1        # Cài đặt đồng thời cho Codex và Antigravity
 │   └── sync_backup.py             # Script tự động đồng bộ hóa kho sao lưu
 │
 ├── skills/                    # Kho 449+ kỹ năng chuẩn hóa (Mỗi thư mục chứa SKILL.md)
