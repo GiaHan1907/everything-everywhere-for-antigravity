@@ -1,7 +1,9 @@
 param(
     [string]$TargetPluginsDir = "$env:USERPROFILE\.gemini\config\plugins",
     [string]$TargetSkillsDir = "$env:USERPROFILE\.agents\skills",
-    [switch]$ForceCodex
+    [string]$TargetAgentRulesPath = "$env:USERPROFILE\.codex\AGENTS.md",
+    [switch]$ForceCodex,
+    [switch]$SkipCodexAgentRules
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,9 +24,13 @@ Write-Host ''
 Write-Host 'Installing Codex skills...'
 $codexArguments = @{
     TargetSkillsDir = $TargetSkillsDir
+    TargetAgentRulesPath = $TargetAgentRulesPath
 }
 if ($ForceCodex) {
     $codexArguments.Force = $true
+}
+if ($SkipCodexAgentRules) {
+    $codexArguments.SkipAgentRules = $true
 }
 & $CodexInstaller @codexArguments
 
